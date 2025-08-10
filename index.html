@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Balaji S - Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Falling effect canvas -->
+  <canvas id="falling-canvas"></canvas>
+
+  <header>
+    <div class="container">
+      <div class="header-left">
+        <h1 class="logo">Balaji S</h1>
+        <span class="tagline">AI & Data Science Enthusiast | Freelancer </span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="section fade-in">
+      <div class="container">
+        <h2>About Me</h2>
+        <p>
+          Aspiring B.Tech in Engineering student specializing in Artificial
+          Intelligence and Data Science, class of 2027, eager to leverage my
+          academic foundation to excel in a dynamic professional environment.
+          Currently focusing on strengthening core skills through projects.
+          Committed to continuous learning and professional growth, I am seeking
+          opportunities to apply and expand my knowledge within the tech
+          landscape.
+        </p>
+      </div>
+    </section>
+
+<section id="skills" class="section fade-in">
+  <div class="container">
+    <h2>Skills</h2>
+    <div class="skills-row">
+
+      <!-- Programming Languages -->
+      <div class="skills-column">
+        <h3>Programming Languages</h3>
+        <ul class="skills">
+          <li>
+            <strong>Python</strong>
+            I can use Python for data analysis, automation scripts, and building basic machine learning models.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Design -->
+      <div class="skills-column">
+        <h3>Design & Front-end</h3>
+        <ul class="skills">
+          <li>
+            <strong>HTML & CSS</strong>
+            I can create clean and responsive web pages using HTML and CSS.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Databases -->
+      <div class="skills-column">
+        <h3>Databases</h3>
+        <ul class="skills">
+          <li>
+            <strong>PostgreSQL</strong>
+            I can write SQL queries to manage, retrieve, and analyze structured data in PostgreSQL.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Data Science -->
+      <div class="skills-column">
+        <h3>Data Science & Visualization</h3>
+        <ul class="skills">
+          <li>
+            <strong>Data Science Tools</strong>
+            Pandas, NumPy, Matplotlib, and Seaborn for data cleaning, analysis, and visualization.
+          </li>
+          <li>
+            <strong>Power BI</strong>
+            Dashboards and reports for insights.
+          </li>
+        </ul>
+      </div>
+
+      <!-- ML/AI -->
+      <div class="skills-column">
+        <h3>Machine Learning / AI</h3>
+        <ul class="skills">
+          <li>
+            <strong>Machine Learning (Beginner)</strong>
+            Basic ML algorithms using Scikit-learn on small datasets to make predictions.
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+    <section id="projects" class="section fade-in">
+      <div class="container">
+        <h2>Projects</h2>
+        <div class="projects">
+          <div class="project-card">
+            <h3>Stock Price Prediction</h3>
+            <p>
+              - Built an LSTM-based deep learning model for stock price prediction using time series data.<br>
+              - Preprocessed historical data, trained the model, and visualized predicted vs. actual prices.
+            </p>
+          </div>
+          <div class="project-card">
+            <h3>Cargo Ship Delay Prediction</h3>
+            <p>
+              - Predicts cargo ship delivery status and cost using historical shipping data and machine learning.
+<br>
+              - User friendly Flask web app with automatic distance calculation and dashboard-style result display.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <center>
+    <section id="contact" class="section fade-in">
+      <div class="container">
+        <h2>Contact</h2>
+        <p>Email: <strong>balajittp12@gmail.com</strong></p>
+        <p>
+          LinkedIn:
+          <a href="https://www.linkedin.com/in/balaji-s-a0a206291" target="_blank">
+            linkedin.com/in/BALAJI S
+          </a>
+          <br>
+          GitHub:
+          <a href="https://github.com/Balaji-24-12" target="_blank">
+            github.com/Balaji-24-12
+          </a>
+        </p>
+      </div>
+    </section>
+    </center>
+  </main>
+
+  <footer>
+    <p>© 2025 Balaji</p>
+  </footer>
+
+  <script>
+    // Fade-in effect
+    const fadeElems = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    fadeElems.forEach(el => observer.observe(el));
+
+    // Falling effect
+    const canvas = document.getElementById('falling-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 80; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 3,
+        s: Math.random() + 0.5
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(255,255,255,0.7)';
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        p.y += p.s;
+        if (p.y > canvas.height) {
+          p.y = -10;
+          p.x = Math.random() * canvas.width;
+        }
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>

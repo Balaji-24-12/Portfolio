@@ -1,0 +1,384 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #f5f5f5;
+  line-height: 1.6;
+  background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1a1a1a);
+  background-size: 400% 400%;
+  animation: gradientBG 18s ease infinite;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Canvas for falling effect */
+#falling-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Ensure content is above canvas */
+header, main, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Animated gradient */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Container */
+.container {
+  width: 90%;
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+/* Header */
+header {
+  background: rgba(15, 15, 15, 0.8);
+  border-bottom: 1px solid #333;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(6px);
+}
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #00bcd4;
+}
+
+.tagline {
+  font-size: 0.9rem;
+  color: #bbb;
+  margin-top: 2px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #ddd;
+  font-weight: 500;
+  transition: color 0.3s ease, background 0.3s ease;
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
+nav a:hover {
+  color: #fff;
+  background: linear-gradient(45deg, #0077cc, #00b894);
+}
+
+/* Sections */
+.section {
+  padding: 70px 0;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  margin: 20px 0;
+}
+
+.section h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  color: #f5f5f5;
+}
+
+/* Skills */
+.skills {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.skills li {
+  background: rgba(255,255,255,0.1);
+  padding: 12px 20px;
+  border-radius: 25px;
+  transition: all 0.4s ease;
+  cursor: default;
+}
+
+.skills li:hover {
+  background: linear-gradient(45deg, #0077cc, #00b894);
+  color: white;
+  transform: scale(1.07);
+}
+
+/* Projects */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.project-card {
+  padding: 20px;
+  border: 1px solid #333;
+  border-radius: 12px;
+  background: rgba(20, 20, 20, 0.8);
+  transition: all 0.3s ease;
+}
+
+.project-card h3 {
+  margin-bottom: 10px;
+  color: #00bcd4;
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  border-color: transparent;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: rgba(15, 15, 15, 0.8);
+  font-size: 0.95rem;
+  color: #ccc;
+}
+
+/* Fade-in animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* LinkedIn and GitHub link colors in Contact section */
+#contact a[href*="linkedin"] {
+  color: #c9510c; /* LinkedIn blue */
+}
+
+#contact a[href*="github"] {
+  color: #c9510c; /* GitHub accent color */
+}
+
+.skills-category {
+  margin-bottom: 30px;
+}
+
+.skills-category h3 {
+  text-align: center;
+  color: #00bcd4;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.skill-detail {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-detail h3 {
+  color: #00bcd4;
+  margin-bottom: 8px;
+}
+
+.skill-detail p {
+  color: #ccc;
+  font-size: 0.95rem;
+}
+
+.skill-detail:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.skills li {
+  background: rgba(255,255,255,0.08);
+  padding: 15px 20px;
+  border-radius: 12px;
+  transition: all 0.4s ease;
+  cursor: default;
+  text-align: center;
+  font-size: 0.95rem;
+  max-width: 260px;
+}
+
+.skills li strong {
+  display: block;
+  color: #00bcd4;
+  margin-bottom: 5px;
+  font-size: 1rem;
+}
+.skills-category {
+  margin-bottom: 40px;
+}
+
+.skills-category h3 {
+  text-align: center;
+  color: #00bcd4;
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.skills-category {
+  margin-bottom: 50px;
+}
+
+/* Category heading style with hover effect */
+.skills-category h3 {
+  text-align: center;
+  color: #00bcd4;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.skills-category h3:hover {
+  color: #ffffff; /* Changes to white on hover */
+}
+
+/* Skills grid layout */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  justify-items: center;
+}
+
+/* Each skill box */
+.skills li {
+  background: rgba(255,255,255,0.08);
+  padding: 18px 20px;
+  border-radius: 12px;
+  transition: all 0.4s ease;
+  cursor: default;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  list-style: none;
+}
+
+.skills li strong {
+  display: block;
+  color: #00bcd4;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.skills li:hover {
+  background: linear-gradient(45deg, #0077cc, #00b894);
+  color: white;
+  transform: scale(1.05);
+}
+
+.skills li:hover strong {
+  color: white;
+}
+
+
+/* Container holding all skill categories side by side */
+.skills-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+/* Each category column */
+.skills-column {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.skills-column:hover {
+  transform: translateY(-5px);
+}
+
+/* Category heading with hover color */
+.skills-column h3 {
+  text-align: center;
+  color: #00bcd4;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+.skills-column h3:hover {
+  color: #ffffff;
+}
+
+/* Boxes inside each column */
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.skills li {
+  background: rgba(255,255,255,0.08);
+  padding: 12px 15px;
+  border-radius: 10px;
+  transition: all 0.4s ease;
+  text-align: left;
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+.skills li strong {
+  display: block;
+  color: #00bcd4;
+  margin-bottom: 5px;
+  font-size: 1rem;
+}
+
+.skills li:hover {
+  background: linear-gradient(45deg, #0077cc, #00b894);
+  color: white;
+  transform: scale(1.05);
+}
+
+.skills li:hover strong {
+  color: white;
+}
